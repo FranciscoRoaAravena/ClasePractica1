@@ -15,28 +15,43 @@ public class Ruleta {
      * Método principal: inicia el programa llamando al menú.
      */
     public static void main(String[] args) {
-        menu();
-    }
+        menu();}
     /**
      * Controla el flujo principal del programa mostrando un menú en consola.
      */
     public static void menu() {
+        while (true) {
+            Scanner in = new Scanner(System.in);
+            mostrarMenu();
+            int opcion = leerOpcion(in);
+            if (opcion < 1){
+                System.out.println("Opción no válida");
+            }
 
+            if (opcion > 3) {
+                System.out.println("Opción no válida.");
+
+            }
+            if (opcion == 3) {
+                break;
+            }
+        }
+    }
+
+    public static void mostrarMenu() {
         System.out.println("===== Ruleta del Casino Black Cat =====");
         System.out.println("1. INICIAR APUESTA. ");
         System.out.println("2. VER ESTADÍSTICAS. ");
         System.out.println("3. SALIR. ");
     }
-
-
-    public static void mostrarMenu() {}
     /**
      * Lee la opción elegida por el usuario desde teclado.
      * @param in Scanner para entrada por consola.
      * @return número de opción ingresado.
      */
     public static int leerOpcion(Scanner in) {
-        switch (in){
+        int opcion = in.nextInt();
+        switch (opcion){
             case 1 -> {
                 System.out.println("Seleccionada la opción de Apuesta.");
                 return 1;
@@ -44,9 +59,13 @@ public class Ruleta {
             case 2 -> {
                 System.out.println("Seleccionada la opción de Estadisticas.");
                 return 2;
+
+            }
+            case 3 -> {
+                return 3;
             }
         }
-        return 0;
+        return opcion;
     }
     /**
      * Ejecuta la acción correspondiente a la opción del menú.
@@ -63,17 +82,21 @@ public class Ruleta {
          * Inicia una ronda de la ruleta: leer apuesta, girar, evaluar y mostrar resultado.
          * @param in Scanner para entrada por consola.
          */
-
-        public static void iniciarRonda(Scanner in){
-        }
     }
+
+    public static void iniciarRonda() {
+
+    }
+
     /**
      * Permite al usuario seleccionar el tipo de apuesta (R/N/P/I).
      * @param in Scanner para entrada por consola.
      * @return el tipo de apuesta elegido.
      */
-    public static char leerTipoApuesta(Scanner in) {
-        return;
+    public static int leerTipoApuesta(Scanner in) {
+        System.out.println("Ingresa el tipo de apuesta que quieres hacer, R para rojo, N para negro, P para par, I para impar.");
+        int TipoApuesta = in.nextInt();
+        return(TipoApuesta);
     }
     /**
      * Simula el giro de la ruleta generando un número aleatorio de 0 a 36.
